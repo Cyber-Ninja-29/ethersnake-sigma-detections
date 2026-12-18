@@ -1,0 +1,30 @@
+title: Network Connection to EtherSnake C2 or Loader Infrastructure
+id: 5f1c8d3a-7b2e-4a9d-b6c1-3e8f2a5d7b9c
+status: experimental
+description: |
+    Detects connections to known EtherSnake loader and C2 IPs/domains published by ANY.RUN.
+    High-confidence indicator match for the campaign infrastructure.
+references:
+    - https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/
+author: Cyber-Ninja-29
+date: 2026/12/18
+tags:
+    - attack.command_and_control
+    - attack.t1071.001
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection_ip:
+        DestinationIp:
+            - '45.86.68.64'
+            - '68.164.5.179'
+            - '85.192.42.38'
+    selection_domain:
+        DestinationHostname|contains:
+            - 'plexmex1bcd.tech'
+            - 'proxy2.plexmex1bcd.tech'
+    condition: selection_ip or selection_domain
+falsepositives:
+    - None expected
+level: critical

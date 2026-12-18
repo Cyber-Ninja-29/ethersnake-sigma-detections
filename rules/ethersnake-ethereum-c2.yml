@@ -1,0 +1,38 @@
+title: EtherSnake Ethereum Provider Resolution from Python
+id: 3b7d1f8a-6e2c-4d9b-a1f5-8c4e7b2d9a6f
+status: experimental
+description: |
+    Detects a Python process connecting to multiple public Ethereum RPC providers.
+    EtherSnake uses this EtherHiding technique to resolve its current C2 address
+    from a smart contract instead of hardcoding it.
+    Note: Full "multiple providers in short window" logic typically requires a correlation rule
+    in your SIEM (count distinct destinations >= 3 within 10-15 minutes).
+references:
+    - https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/
+author: Cyber-Ninja-29
+date: 2026/12/18
+tags:
+    - attack.command_and_control
+    - attack.t1102.001
+logsource:
+    category: network_connection
+    product: windows
+detection:
+    selection:
+        Image|endswith:
+            - '\python.exe'
+            - '\pythonw.exe'
+        DestinationHostname|contains:
+            - 'eth.drpc.org'
+            - 'rpc.flashbots.net'
+            - 'rpc.mevblocker.io'
+            - 'eth.merkle.io'
+            - 'mainnet.infura.io'
+            - 'eth.llamarpc.com'
+            - 'rpc.ankr.com'
+            - 'cloudflare-eth.com'
+            - 'ethereum.publicnode.com'
+    condition: selection
+falsepositives:
+    - Legitimate blockchain or crypto applications using Python
+level: medium

@@ -1,0 +1,32 @@
+title: EtherSnake Persistence via Edge-Mimicking Artifacts
+id: 9e4a2c7b-1d8f-4b3a-9c6e-5f2d8a1b7c4e
+status: experimental
+description: |
+    Detects creation of MicrosoftEdgeUpdate.cmd (especially in Startup folders),
+    files under EdgeComponentStaging, or known EtherSnake file hashes.
+    The malware mimics Microsoft Edge updater components for persistence.
+references:
+    - https://any.run/cybersecurity-blog/nemesiis-ethersnake-backdoor/
+author: Cyber-Ninja-29
+date: 2026/12/18
+tags:
+    - attack.persistence
+    - attack.t1053.005
+    - attack.t1547.001
+logsource:
+    category: file_event
+    product: windows
+detection:
+    selection_file:
+        TargetFilename|contains:
+            - '\MicrosoftEdgeUpdate.cmd'
+            - '\EdgeComponentStaging\'
+        TargetFilename|endswith: '.cmd'
+    selection_hash:
+        Hashes|contains:
+            - '802d0178d4577b71094561bf590cb682c0fb4fcb8d5797e6ad4c2ade4f23edb9'
+            - 'de2282e3aa44d3876c1c242c98428bfb8c6c99d2143712afb2104621a8de1728'
+    condition: selection_file or selection_hash
+falsepositives:
+    - Legitimate Microsoft Edge update activity (validate path — real Edge update does not live under %TEMP%\EdgeComponentStaging)
+level: high
